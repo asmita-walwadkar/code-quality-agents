@@ -1,0 +1,29 @@
+To execute your code - Code Execution Agent
+Code Analyzer which checks the potential bugs and recommends the fix with the reason- RCA Agent
+Human in the loop to approve the fix - Review Agent 
+Executor to fix the code - Bug Fix Agent
+Test Cases to validate - Test Case Generator Agent
+Generating Report and suggesting potential improvements in the code - Evaluator Agent ( It could laverage code execution Agent)
+Deploying the things to respective enviornment . Deployment Agent (Human in the loop, review agent)
+
+Log analyser Agent will review the logs and find out the unauthorised access. AI agent -> to code exector agent the steps, cause...
+
+
+
+
+
+Code Execution Agent : DSA 
+
+wrong with code-> grab it and feed it to graph.py file -> prompt -> RCA to find out the underline reason & potential fix
+
+Review Agent -> to review the fix -> human agent to take decision -> yes -> evaluat e the fix 
+
+LLM intelligence-> flow should go back to RCA agent
+
+
+start-> python program-> sandbox -> interact with other services-.> 
+
+
+cloud services, external APis it should be safe in env. and able to fix in safe env 
+
+you have

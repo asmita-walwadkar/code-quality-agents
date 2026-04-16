@@ -1,0 +1,2 @@
+"""Code Analyzer application package."""
+

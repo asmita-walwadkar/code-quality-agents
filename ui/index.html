@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Analyzer UI</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #0b7285;
+      --border: #dbe2e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eef3f7 0%, #f8fbff 100%);
+      color: var(--text);
+    }
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px 32px;
+    }
+    h1 { margin: 0 0 8px; }
+    .subtitle { color: var(--muted); margin-bottom: 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .card h2 {
+      font-size: 16px;
+      margin: 0 0 10px;
+      color: #0d3b66;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      margin: 8px 0 4px;
+      color: var(--muted);
+    }
+    input, select, textarea, button {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 8px;
+      font-size: 14px;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    button {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.95; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      overflow: auto;
+      max-height: 240px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .small { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Code Analyzer Control Panel</h1>
+    <div class="subtitle">Use this UI to call all agents: analyze, fix, review, test generation, evaluate, deploy, and log analysis.</div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>RCA Analyze</h2>
+        <label>Python Code</label>
+        <textarea id="analyze_code">def run(cmd):
+    return eval(cmd)</textarea>
+        <button onclick="callAnalyze()">Run /analyze</button>
+        <pre id="analyze_out">Response...</pre>
+      </div>
+
+      <div class="card">
+        <h2>Auto Fix</h2>
+        <label>Python Code</label>
+        <textarea id="fix_code">def run(cmd):
+    return eval(cmd)</textarea>
+        <label>Issue ID (optional)</label>
+        <input id="fix_issue" placeholder="RCA-005" />
+        <button onclick="callFix()">Run /fix</button>
+        <pre id="fix_out">Response...</pre>
+      </div>
+
+      <div class="card">
+        <h2>Review Fix (Create)</h2>
+        <label>Original Code</label>
+        <textarea id="review_original">def run(cmd):
+    return eval(cmd)</textarea>
+        <label>Fixed Code</label>
+        <textarea id="review_fixed">from ast import literal_eval
+
+def run(cmd):
+    return literal_eval(cmd)</textarea>
+        <label>Reviewer</label>
+        <input id="review_reviewer" value="asmita" />
+        <button onclick="callReviewFix()">Run /review-fix</button>
+        <pre id="review_fix_out">Response...</pre>
+      </div>
+
+      <div class="card">
+        <h2>Review Decision</h2>
+        <label>Review ID</label>
+        <input id="decision_review_id" placeholder="REV-..." />
+        <div class="row">
+          <div>
+            <label>Decision</label>
+            <select id="decision_value">
+              <option value="approve">approve</option>
+              <option value="reject">reject</option>
+            </select>
+          </div>
+          <div>
+            <label>Reviewer</label>
+            <input id="decision_reviewer" value="asmita" />
+          </div>
+        </div>
+        <label>Comments</label>
+        <input id="decision_comments" value="Reviewed manually" />
+        <button onclick="callReviewDecision()">Run /review-decision</button>
+        <pre id="review_decision_out">Response...</pre>
+      </div>
+
+      <div class="card">
+        <h2>Generate Tests</h2>
+        <label>Python Code</label>
+        <textarea id="tests_code">def divide(a, b):
+    return a / 0</textarea>
+        <button onclick="callGenerateTests()">Run /generate-tests</button>
+        <pre id="tests_out">Response...</pre>
+      </div>
+
+      <div class="card">
+        <h2>Evaluate Code</h2>
+        <label>Python Code</label>
+        <textarea id="eval_code">def run(cmd):
+    return eval(cmd)</textarea>
+        <button onclick="callEvaluate()">Run /evaluate</button>
+        <pre id="eval_out">Response...</pre>
+      </div>
+
+      <div class="card">
+        <h2>Deployment Plan</h2>
+        <div class="row">
+          <div>
+            <label>Environment</label>
+            <select id="deploy_env">
+              <option>dev</option><option>qa</option><option>staging</option><option>prod</option>
+            </select>
+          </div>
+          <div>
+            <label>Platform</label>
+            <select id="deploy_platform">
+              <option>docker</option><option>kubernetes</option><option>vm</option>
+            </select>
+          </div>
+        </div>
+        <label>Service Name</label>
+        <input id="deploy_service" value="code-analyzer" />
+        <div class="row">
+          <div><label>Port</label><input id="deploy_port" type="number" value="8000" /></div>
+          <div><label>Replicas</label><input id="deploy_replicas" type="number" value="2" /></div>
+        </div>
+        <button onclick="callDeploy()">Run /deploy</button>
+        <pre id="deploy_out">Response...</pre>
+      </div>
+
+      <div class="card">
+        <h2>Analyze Logs</h2>
+        <label>Logs</label>
+        <textarea id="logs_text">2026-03-29T10:11:01Z level=warn msg='Failed login' user=alice ip=10.1.1.5 status=401
+2026-03-29T10:11:03Z level=warn msg='Unauthorized access denied' user=alice ip=10.1.1.5 status=403
+2026-03-29T10:11:05Z level=warn msg='Invalid token' user=alice ip=10.1.1.5 status=401</textarea>
+        <label>Threshold</label>
+        <input id="logs_threshold" type="number" value="2" />
+        <button onclick="callAnalyzeLogs()">Run /analyze-logs</button>
+        <pre id="logs_out">Response...</pre>
+      </div>
+    </div>
+
+    <p class="small">Tip: API docs are also available at <code>/docs</code>. This page uses relative paths, so host and port follow your running backend.</p>
+  </div>
+
+  <script>
+    async function post(endpoint, payload, outId) {
+      const out = document.getElementById(outId);
+      out.textContent = "Loading...";
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = "Error: " + err.message;
+      }
+    }
+
+    function callAnalyze() {
+      post("/analyze", { code: byId("analyze_code"), language: "python" }, "analyze_out");
+    }
+
+    async function callFix() {
+      const payload = { code: byId("fix_code"), language: "python" };
+      const issue = byId("fix_issue").trim();
+      if (issue) payload.issue_id = issue;
+      await post("/fix", payload, "fix_out");
+    }
+
+    function callReviewFix() {
+      post("/review-fix", {
+        original_code: byId("review_original"),
+        fixed_code: byId("review_fixed"),
+        applied_fixes: [],
+        skipped_issues: [],
+        reviewer: byId("review_reviewer") || null
+      }, "review_fix_out");
+    }
+
+    function callReviewDecision() {
+      post("/review-decision", {
+        review_id: byId("decision_review_id"),
+        decision: byId("decision_value"),
+        reviewer: byId("decision_reviewer"),
+        comments: byId("decision_comments") || null
+      }, "review_decision_out");
+    }
+
+    function callGenerateTests() {
+      post("/generate-tests", {
+        code: byId("tests_code"),
+        language: "python",
+        include_negative_tests: true
+      }, "tests_out");
+    }
+
+    function callEvaluate() {
+      post("/evaluate", { code: byId("eval_code"), language: "python" }, "eval_out");
+    }
+
+    function callDeploy() {
+      post("/deploy", {
+        environment: byId("deploy_env"),
+        platform: byId("deploy_platform"),
+        service_name: byId("deploy_service"),
+        port: Number(byId("deploy_port")),
+        replicas: Number(byId("deploy_replicas")),
+        include_ci: true
+      }, "deploy_out");
+    }
+
+    function callAnalyzeLogs() {
+      post("/analyze-logs", {
+        logs: byId("logs_text"),
+        threshold: Number(byId("logs_threshold"))
+      }, "logs_out");
+    }
+
+    function byId(id) {
+      return document.getElementById(id).value;
+    }
+  </script>
+</body>
+</html>
